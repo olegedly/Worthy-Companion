@@ -1,0 +1,20 @@
+﻿# Worthy Companion
+#
+# At the start of a new game, each human player gets a single lowborn
+# courtier of the opposite sex. The courtier is 16, heterosexual, has all
+# positive congenital traits, and has one random level-5 education trait.
+#
+# We hook on_game_start_after_lobby because that is the point where the
+# game knows which characters are controlled by human players.
+
+on_game_start_after_lobby = {
+	on_actions = {
+		worthy_companion_game_start
+	}
+}
+
+worthy_companion_game_start = {
+	effect = {
+		worthy_companion_spawn_effect = yes
+	}
+}

@@ -1,0 +1,77 @@
+﻿namespace = worthy_companion
+
+worthy_companion.0001 = {
+	type = character_event
+	window = big_event_window
+	theme = court
+	major = yes
+
+	title = worthy_companion.0001.t
+	desc = {
+		triggered_desc = {
+			trigger = {
+				scope:new_companion = { is_female = yes }
+			}
+			desc = worthy_companion.0001.desc.female
+		}
+		triggered_desc = {
+			trigger = {
+				scope:new_companion = { is_male = yes }
+			}
+			desc = worthy_companion.0001.desc.male
+		}
+	}
+
+	left_portrait = {
+		character = scope:new_companion
+		animation = personality_content
+	}
+	right_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	immediate = {
+		var:worthy_companion = {
+			save_scope_as = new_companion
+		}
+	}
+
+	option = {
+		name = worthy_companion.0001.a
+		trigger = {
+			can_set_relation_lover_trigger = { CHARACTER = scope:new_companion }
+		}
+		set_relation_lover = {
+			target = scope:new_companion
+			reason = worthy_companion_lover_reason
+		}
+	}
+
+	option = {
+		name = worthy_companion.0001.b
+		trigger = {
+			is_adult = yes
+			scope:new_companion = { is_adult = yes }
+		}
+		# A character can only have one soulmate. If the player already has
+		# one, replace that bond so the choice always remains available.
+		every_relation = {
+			type = soulmate
+			limit = {
+				NOT = { this = scope:new_companion }
+			}
+			root = {
+				remove_relation_soulmate = prev
+			}
+		}
+		set_relation_soulmate = {
+			target = scope:new_companion
+			reason = worthy_companion_soulmate_reason
+		}
+	}
+
+	option = {
+		name = worthy_companion.0001.c
+	}
+}

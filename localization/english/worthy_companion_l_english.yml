@@ -1,0 +1,11 @@
+﻿l_english:
+ worthy_companion.0001.t:0 "A Worthy Companion"
+ worthy_companion.0001.desc.female:0 "Your court has gained a new face, and already the whispers have begun. [new_companion.GetName], a woman of sixteen of noble, if modest, birth, arrived at court with little more than the clothes on her back and a reputation that walked in ahead of her. They say she has a mind like a whetted blade and learning enough to embarrass a scholar twice her age, the strength of ten men, beauty enough to start a war, and a vitality that promises a large and hearty family. The old midwives would say the blood runs pure.\n\nShe is unwed, and it is no secret where her inclinations lie: toward men. Fate has rarely been so generous. A ruler would be a fool not to notice — and a greater fool not to act."
+ worthy_companion.0001.desc.male:0 "Your court has gained a new face, and already the whispers have begun. [new_companion.GetName], a man of sixteen of noble, if modest, birth, arrived at court with little more than the clothes on his back and a reputation that walked in ahead of him. They say he has a mind like a whetted blade and learning enough to embarrass a scholar twice his age, the strength of ten men, beauty enough to start a war, and a vitality that promises a large and hearty family. The old midwives would say the blood runs pure.\n\nHe is unwed, and it is no secret where his inclinations lie: toward women. Fate has rarely been so generous. A ruler would be a fool not to notice — and a greater fool not to act."
+ worthy_companion.0001.a:0 "I will take [new_companion.GetHerHim] as my lover."
+ worthy_companion.0001.b:0 "I will make [new_companion.GetHerHim] my soulmate."
+ worthy_companion.0001.c:0 "Let [new_companion.GetHerHim] settle in at court."
+ worthy_companion_lover_reason:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] became lovers."
+ worthy_companion_lover_reason_corresponding:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] became lovers."
+ worthy_companion_soulmate_reason:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] became soulmates."
+ worthy_companion_soulmate_reason_corresponding:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] became soulmates."

@@ -1,0 +1,84 @@
+﻿# Spawns one "worthy companion" for each human player when a new game starts.
+#
+# Trait IDs used:
+#   intellect_good_3 = Genius
+#   physique_good_3  = Herculean (male) / Amazonian (female)
+#   beauty_good_3    = Beautiful
+#   fecund           = Fecund
+#   pure_blooded     = Pure-blooded
+#
+# Education is chosen randomly from the five level-5 education traits.
+
+worthy_companion_spawn_effect = {
+	every_player = {
+		if = {
+			limit = {
+				NOT = { has_character_flag = worthy_companion_spawned }
+			}
+			add_character_flag = worthy_companion_spawned
+			save_scope_as = worthy_companion_player
+
+			create_character = {
+				employer = scope:worthy_companion_player
+				age = 16
+
+				# Guarantee the opposite sex from the player.
+				gender_female_chance = {
+					if = {
+						limit = {
+							scope:worthy_companion_player = { is_male = yes }
+						}
+						value = 100
+					}
+					else = {
+						value = 0
+					}
+				}
+
+				culture = scope:worthy_companion_player.culture
+				faith = scope:worthy_companion_player.faith
+				rite = scope:worthy_companion_player.rite
+				# Generate a noble dynasty/house so the companion is not lowborn
+				# and does not impose the lowborn marriage prestige penalty.
+				dynasty = generate
+				random_traits = no
+
+				after_creation = {
+					set_sexuality = heterosexual
+
+					# All positive congenital traits.
+					add_trait = intellect_good_3
+					add_trait = physique_good_3
+					add_trait = beauty_good_3
+					add_trait = fecund
+					add_trait = pure_blooded
+
+					# Personality traits.
+					add_trait = lustful
+					add_trait = temperate
+					add_trait = honest
+
+					# A level-5 education trait, focus chosen at random.
+					random_list = {
+						20 = { add_trait = education_diplomacy_5 }
+						20 = { add_trait = education_martial_5 }
+						20 = { add_trait = education_stewardship_5 }
+						20 = { add_trait = education_intrigue_5 }
+						20 = { add_trait = education_learning_5 }
+					}
+				}
+				save_scope_as = new_worthy_companion
+			}
+
+			# Keep a per-player reference to the companion so the notification
+			# event can point at the right character in multiplayer.
+			set_variable = {
+				name = worthy_companion
+				value = scope:new_worthy_companion
+			}
+
+			# High-priority event popup introducing the companion.
+			trigger_event = worthy_companion.0001
+		}
+	}
+}

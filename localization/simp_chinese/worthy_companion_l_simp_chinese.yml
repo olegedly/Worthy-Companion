@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+ worthy_companion.0001.t:0 "天赐良伴"
+ worthy_companion.0001.desc.female:0 "你的宫廷里多了一张新面孔，流言蜚语也随之而起。[new_companion.GetName]是一名十六岁的女子，出身高贵却算不上显赫，来到宫廷时身上除了衣物几乎一无所有，名声却先一步传开了。据说她有一颗刀锋般敏锐的头脑，学问足以让年纪两倍于她的学者自惭形秽，力抵十人，美貌足以挑起一场战争，而充沛的活力预示着一个人丁兴旺、身体强健的家族。老稳婆们大概会说，她的血脉纯净无瑕。\n\n她尚未婚配，而她的喜好也并非什么秘密：她钟情于男子。命运很少如此慷慨。身为统治者若对此视而不见便是愚人，若迟迟不肯行动便是更大的愚人。"
+ worthy_companion.0001.desc.male:0 "你的宫廷里多了一张新面孔，流言蜚语也随之而起。[new_companion.GetName]是一名十六岁的男子，出身高贵却算不上显赫，来到宫廷时身上除了衣物几乎一无所有，名声却先一步传开了。据说他有一颗刀锋般敏锐的头脑，学问足以让年纪两倍于他的学者自惭形秽，力抵十人，美貌足以挑起一场战争，而充沛的活力预示着一个人丁兴旺、身体强健的家族。老稳婆们大概会说，他的血脉纯净无瑕。\n\n他尚未婚配，而他的喜好也并非什么秘密：他钟情于女子。命运很少如此慷慨。身为统治者若对此视而不见便是愚人，若迟迟不肯行动便是更大的愚人。"
+ worthy_companion.0001.a:0 "我要纳[new_companion.GetName]为情人。"
+ worthy_companion.0001.b:0 "我要让[new_companion.GetName]成为我的灵魂伴侣。"
+ worthy_companion.0001.c:0 "就让[new_companion.GetName]在宫廷里安顿下来吧。"
+ worthy_companion_lover_reason:0 "[CHARACTER.GetShortUIName|U]与[TARGET_CHARACTER.GetShortUIName]成为了情人。"
+ worthy_companion_lover_reason_corresponding:0 "[CHARACTER.GetShortUIName|U]与[TARGET_CHARACTER.GetShortUIName]成为了情人。"
+ worthy_companion_soulmate_reason:0 "[CHARACTER.GetShortUIName|U]与[TARGET_CHARACTER.GetShortUIName]成为了灵魂伴侣。"
+ worthy_companion_soulmate_reason_corresponding:0 "[CHARACTER.GetShortUIName|U]与[TARGET_CHARACTER.GetShortUIName]成为了灵魂伴侣。"
