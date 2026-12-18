@@ -38,13 +38,19 @@ worthy_companion_spawn_effect = {
 				culture = scope:worthy_companion_player.culture
 				faith = scope:worthy_companion_player.faith
 				rite = scope:worthy_companion_player.rite
-				# Generate a noble dynasty/house so the companion is not lowborn
-				# and does not impose the lowborn marriage prestige penalty.
-				dynasty = generate
+				# Join the player's house so the companion is in the player's
+				# dynasty and is not lowborn. If the player has no house, the
+				# default create_character behavior generates a dynasty.
+				dynasty_house = scope:worthy_companion_player.house
 				random_traits = no
 
 				after_creation = {
 					set_sexuality = heterosexual
+
+					# Set the flag before the portrait is first generated so the
+					# custom hairstyle portrait modifier can find the companion.
+					add_character_flag = worthy_companion_character
+					add_character_flag = courting_cooldown
 
 					# All positive congenital traits.
 					add_trait = intellect_good_3
@@ -73,8 +79,6 @@ worthy_companion_spawn_effect = {
 			# Mark the companion as exclusive and remove any generated
 			# relationships before the introduction event is shown.
 			scope:new_worthy_companion = {
-				add_character_flag = worthy_companion
-				add_character_flag = courting_cooldown
 				# Remember exactly which player this companion belongs to. The
 				# relation guard compares against this instead of relying on
 				# employer/courtier scope chains.
@@ -122,8 +126,8 @@ worthy_companion_guard_relation_effect = {
 	if = {
 		limit = {
 			OR = {
-				has_character_flag = worthy_companion
-				scope:target = { has_character_flag = worthy_companion }
+				worthy_companion_is_companion_trigger = yes
+				scope:target = { worthy_companion_is_companion_trigger = yes }
 			}
 		}
 		debug_log = "worthy_companion relation guard entered"
@@ -137,8 +141,8 @@ worthy_companion_guard_relation_effect = {
 			is_ai = yes
 			scope:target = { is_ai = yes }
 			OR = {
-				has_character_flag = worthy_companion
-				scope:target = { has_character_flag = worthy_companion }
+				worthy_companion_is_companion_trigger = yes
+				scope:target = { worthy_companion_is_companion_trigger = yes }
 			}
 		}
 		debug_log = "worthy_companion guard removing AI relation"

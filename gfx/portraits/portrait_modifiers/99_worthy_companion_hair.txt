@@ -1,0 +1,39 @@
+﻿worthy_companion_hair = {
+	usage = game
+	selection_behavior = max
+	priority = 20
+
+	worthy_companion_female_hairstyle = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = worthy_companion_female_hairstyles
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				worthy_companion_is_companion_trigger = yes
+				is_female = yes
+				OR = {
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight_thin_beard
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
+			}
+		}
+	}
+}

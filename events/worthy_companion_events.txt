@@ -14,7 +14,7 @@ worthy_companion.0001 = {
 			limit = { has_variable = worthy_companion }
 			var:worthy_companion = {
 				is_alive = yes
-				has_character_flag = worthy_companion
+				worthy_companion_is_companion_trigger = yes
 			}
 		}
 	}
