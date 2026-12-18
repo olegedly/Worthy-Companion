@@ -1,0 +1,26 @@
+﻿# Vanilla helper override. The companion is off-limits to AI seduction and may
+# not initiate it either, but a human player may still seduce the companion.
+is_below_ai_lover_soft_cap_trigger = {
+	NOT = { has_character_flag = worthy_companion }
+	trigger_if = {
+		limit = {
+			is_ai = yes
+			NOT = { puppeteer ?= { is_ai = no } }
+		}
+
+		trigger_if = {
+			limit = {
+				has_trait = lustful
+				has_trait = seducer
+				has_focus = intrigue_temptation_focus
+			}
+			num_of_relation_lover < 3
+		}
+		trigger_else = {
+			num_of_relation_lover < 1
+		}
+	}
+	trigger_else = {
+		always = yes
+	}
+}

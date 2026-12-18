@@ -6,24 +6,33 @@ worthy_companion.0001 = {
 	theme = court
 	major = yes
 
+	# Only the player who actually received a companion may see this event.
+	trigger = {
+		is_ai = no
+		has_variable = worthy_companion
+		trigger_if = {
+			limit = { has_variable = worthy_companion }
+			var:worthy_companion = {
+				is_alive = yes
+				has_character_flag = worthy_companion
+			}
+		}
+	}
+
 	title = worthy_companion.0001.t
 	desc = {
 		triggered_desc = {
-			trigger = {
-				scope:new_companion = { is_female = yes }
-			}
+			trigger = { var:worthy_companion = { is_female = yes } }
 			desc = worthy_companion.0001.desc.female
 		}
 		triggered_desc = {
-			trigger = {
-				scope:new_companion = { is_male = yes }
-			}
+			trigger = { var:worthy_companion = { is_male = yes } }
 			desc = worthy_companion.0001.desc.male
 		}
 	}
 
 	left_portrait = {
-		character = scope:new_companion
+		character = var:worthy_companion
 		animation = personality_content
 	}
 	right_portrait = {
@@ -31,19 +40,22 @@ worthy_companion.0001 = {
 		animation = personality_honorable
 	}
 
-	immediate = {
-		var:worthy_companion = {
-			save_scope_as = new_companion
-		}
-	}
-
 	option = {
 		name = worthy_companion.0001.a
 		trigger = {
-			can_set_relation_lover_trigger = { CHARACTER = scope:new_companion }
+			is_ai = no
+			has_variable = worthy_companion
+			trigger_if = {
+				limit = { has_variable = worthy_companion }
+				can_set_relation_lover_trigger = { CHARACTER = var:worthy_companion }
+			}
+		}
+		# The companion must have no other lovers or soulmates.
+		var:worthy_companion = {
+			worthy_companion_clear_foreign_relationships_effect = yes
 		}
 		set_relation_lover = {
-			target = scope:new_companion
+			target = var:worthy_companion
 			reason = worthy_companion_lover_reason
 		}
 	}
@@ -51,22 +63,26 @@ worthy_companion.0001 = {
 	option = {
 		name = worthy_companion.0001.b
 		trigger = {
+			is_ai = no
 			is_adult = yes
-			scope:new_companion = { is_adult = yes }
+			has_variable = worthy_companion
+			trigger_if = {
+				limit = { has_variable = worthy_companion }
+				var:worthy_companion = { is_adult = yes }
+			}
 		}
-		# A character can only have one soulmate. If the player already has
-		# one, replace that bond so the choice always remains available.
+		# The player can only have one soulmate.
 		every_relation = {
 			type = soulmate
-			limit = {
-				NOT = { this = scope:new_companion }
-			}
-			root = {
-				remove_relation_soulmate = prev
-			}
+			limit = { NOT = { this = var:worthy_companion } }
+			root = { remove_relation_soulmate = prev }
+		}
+		# The companion must have no other lovers or soulmates.
+		var:worthy_companion = {
+			worthy_companion_clear_foreign_relationships_effect = yes
 		}
 		set_relation_soulmate = {
-			target = scope:new_companion
+			target = var:worthy_companion
 			reason = worthy_companion_soulmate_reason
 		}
 	}

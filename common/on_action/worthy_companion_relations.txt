@@ -1,0 +1,44 @@
+﻿# Remove newly created AI-AI lover or soulmate relations involving the companion.
+# Relations involving the human player are left alone.
+
+on_set_relation_lover = {
+	on_actions = {
+		worthy_companion_guard_lover_relation
+	}
+}
+
+on_set_relation_soulmate = {
+	on_actions = {
+		worthy_companion_guard_soulmate_relation
+	}
+}
+
+worthy_companion_guard_lover_relation = {
+	effect = {
+		worthy_companion_guard_relation_effect = yes
+	}
+}
+
+worthy_companion_guard_soulmate_relation = {
+	effect = {
+		worthy_companion_guard_relation_effect = yes
+	}
+}
+
+
+# Diagnostic: log whenever a soulmate relation involving the companion is
+# removed, including removals triggered by the guard above.
+on_remove_relation_soulmate = {
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = worthy_companion
+					scope:target = { has_character_flag = worthy_companion }
+				}
+			}
+			debug_log = "worthy_companion soulmate relation removed"
+			debug_log_scopes = yes
+		}
+	}
+}

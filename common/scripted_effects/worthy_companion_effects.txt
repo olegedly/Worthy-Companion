@@ -70,15 +70,86 @@ worthy_companion_spawn_effect = {
 				save_scope_as = new_worthy_companion
 			}
 
-			# Keep a per-player reference to the companion so the notification
-			# event can point at the right character in multiplayer.
-			set_variable = {
-				name = worthy_companion
-				value = scope:new_worthy_companion
+			# Mark the companion as exclusive and remove any generated
+			# relationships before the introduction event is shown.
+			scope:new_worthy_companion = {
+				add_character_flag = worthy_companion
+				add_character_flag = courting_cooldown
+				# Remember exactly which player this companion belongs to. The
+				# relation guard compares against this instead of relying on
+				# employer/courtier scope chains.
+				set_variable = {
+					name = worthy_companion_owner
+					value = scope:worthy_companion_player
+				}
+				worthy_companion_clear_foreign_relationships_effect = yes
 			}
 
-			# High-priority event popup introducing the companion.
-			trigger_event = worthy_companion.0001
+			# Set the per-player reference and trigger the event explicitly in
+			# the player's scope so the popup cannot target another character.
+			scope:worthy_companion_player = {
+				set_variable = {
+					name = worthy_companion
+					value = scope:new_worthy_companion
+				}
+
+				# High-priority event popup introducing the companion.
+				trigger_event = worthy_companion.0001
+			}
+		}
+	}
+}
+
+# Removes all lover/soulmate relations from the current character except with
+# the player who owns this companion (var:worthy_companion_owner).
+worthy_companion_clear_foreign_relationships_effect = {
+	every_relation = {
+		type = lover
+		limit = { NOT = { this ?= prev.var:worthy_companion_owner } }
+		remove_relation_lover = prev
+	}
+	every_relation = {
+		type = soulmate
+		limit = { NOT = { this ?= prev.var:worthy_companion_owner } }
+		remove_relation_soulmate = prev
+	}
+}
+
+# Safety net used by the on_set_relation_lover/soulmate hooks. Removes new
+# AI-AI relationships involving the companion. Human-involved relations are
+# never removed here. root and scope:target are the two characters in the relation.
+worthy_companion_guard_relation_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_character_flag = worthy_companion
+				scope:target = { has_character_flag = worthy_companion }
+			}
+		}
+		debug_log = "worthy_companion relation guard entered"
+		debug_log_scopes = yes
+	}
+	# Only AI-AI relations are removed. The human player selecting the event
+	# option is always allowed to keep the relation in single-player, which
+	# makes this guard incapable of undoing the player's own choice.
+	if = {
+		limit = {
+			is_ai = yes
+			scope:target = { is_ai = yes }
+			OR = {
+				has_character_flag = worthy_companion
+				scope:target = { has_character_flag = worthy_companion }
+			}
+		}
+		debug_log = "worthy_companion guard removing AI relation"
+		debug_log_scopes = yes
+		if = {
+			limit = { has_relation_lover = scope:target }
+			remove_relation_lover = scope:target
+		}
+		if = {
+			limit = { has_relation_soulmate = scope:target }
+			remove_relation_soulmate = scope:target
 		}
 	}
 }

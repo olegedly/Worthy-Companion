@@ -39,6 +39,13 @@ When a new game starts, every human player receives one additional courtier:
 
 The courtier is created with the player as their employer, so they appear directly in the player's court and are available as a marriage candidate.
 
+The companion is also exclusive to the player who received her:
+
+- She starts with no lover or soulmate relations.
+- AI characters cannot seduce or court her.
+- Any lover/soulmate relation with anyone other than her human employer is removed immediately.
+- The player may still seduce or court her later if they chose not to set a relationship in the popup.
+
 ## Design notes
 
 - The hook is `on_game_start_after_lobby`, which is when CK3 knows who the human players are. In multiplayer, every human player gets their own companion.
@@ -52,11 +59,16 @@ The courtier is created with the player as their employer, so they appear direct
 - The lover option respects vanilla eligibility checks.
 - The soulmate option is available to adult players even if the player already has a soulmate; choosing it replaces the old soulmate bond, since CK3 allows only one soulmate.
 - The flavor text is written in CK3's usual second-person courtly style and has separate male and female variants.
+- The popup is restricted to the human player who owns the companion variable. This prevents AI characters from receiving it, and avoids relying on a global saved scope that could point at the wrong character.
+- Companion relations are guarded by `on_set_relation_lover` and `on_set_relation_soulmate` hooks, so a new unauthorized relation is removed as soon as it is created.
+- The companion is blocked from AI seduction via the seduction eligibility trigger, and AI courting is blocked with the `courting_cooldown` flag. The human player can still seduce or court her normally.
 
 ## Files
 
 - `descriptor.mod` — mod metadata
 - `common/on_action/worthy_companion_on_actions.txt` — game-start hook
+- `common/on_action/worthy_companion_relations.txt` — lover/soulmate relation guard
 - `common/scripted_effects/worthy_companion_effects.txt` — companion generation logic
+- `common/scripted_triggers/worthy_companion_triggers.txt` — exclusivity and seduction rules
 - `events/worthy_companion_events.txt` — introduction popup
 - `localization/<language>/worthy_companion_l_<language>.yml` — popup text in every CK3 language: English, French, German, Spanish, Russian, Polish, Simplified Chinese, Japanese, and Korean
